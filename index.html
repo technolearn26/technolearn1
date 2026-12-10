@@ -237,9 +237,48 @@ button:disabled{opacity:.6;pointer-events:none}
 .fq-foot{padding:10px 12px 12px;background:var(--card);border-top:1px solid var(--line);text-align:center}
 .fq-foot span{display:block;color:var(--muted);font-weight:700;font-size:.88em;margin-bottom:8px}
 .fq-foot .sp-btn{padding:12px}
+
+/* ===== شاشة التوجيه للنسخة الجديدة ===== */
+#migrateOv{position:fixed;inset:0;z-index:120;background:linear-gradient(155deg,rgba(13,71,161,.94),rgba(21,101,192,.92));backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+#migrateOv.hide{display:none}
+.mig-card{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:26px 22px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35);animation:up .35s ease;position:relative;overflow:hidden}
+.mig-badge{display:inline-flex;align-items:center;gap:6px;background:var(--orange-l);color:var(--orange-d);font-weight:800;font-size:.84em;padding:6px 14px;border-radius:99px;margin-bottom:14px;border:1px solid rgba(249,115,22,.22)}
+.mig-logo{width:76px;height:76px;border-radius:20px;object-fit:cover;margin:0 auto 12px;display:block;box-shadow:0 8px 20px rgba(21,101,192,.18);border:3px solid var(--blue-l)}
+.mig-card h2{font-size:1.38em;font-weight:900;color:var(--blue-d);line-height:1.45;margin-bottom:8px}
+.mig-card .mig-sub{color:var(--muted);font-size:.94em;line-height:1.8;margin-bottom:16px}
+.mig-perks{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:12px 14px;text-align:right;margin-bottom:18px;display:flex;flex-direction:column;gap:8px}
+.mig-perk{display:flex;align-items:flex-start;gap:8px;font-size:.9em;font-weight:700;color:var(--text);line-height:1.6}
+.mig-perk span{flex:none;font-size:1.1em}
+.mig-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:16px;background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff;font-weight:900;font-size:1.06em;box-shadow:0 10px 24px rgba(249,115,22,.35);transition:.2s;margin-bottom:10px}
+.mig-cta:active{transform:scale(.98)}
+.mig-copy{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 14px;border-radius:14px;background:var(--blue-l);color:var(--blue-d);font-weight:800;font-size:.9em;margin-bottom:10px;transition:.2s}
+.mig-copy:active{transform:scale(.98)}
+.mig-url{font-size:.82em;color:var(--muted);direction:ltr;word-break:break-all;margin-bottom:8px;font-weight:700}
+.mig-skip{font-size:.84em;color:var(--muted);font-weight:700;padding:6px 12px;border-radius:10px;text-decoration:underline;opacity:.85}
+
 </style>
 </head>
 <body>
+
+<!-- شاشة الانتقال إلى التطبيق الجديد -->
+<div id="migrateOv" role="dialog" aria-modal="true" aria-labelledby="migTitle">
+  <div class="mig-card">
+    <div class="mig-badge">✨ تحديث مهم • انتقلنا لنسخة أحدث وأقوى</div>
+    <img class="mig-logo" src="no.jpg" alt="TechnoLearn">
+    <h2 id="migTitle">أهلاً بك في بيتنا الجديد! 🚀</h2>
+    <p class="mig-sub">تم إيقاف هذه النسخة القديمة، وأطلقنا لك تطبيق <b>TechnoLearn الجديد</b> بتصميم أسرع وخدمات متكاملة. توجّه الآن وسجّل حسابك لتستمتع بكل المزايا الجديدة:</p>
+    <div class="mig-perks">
+      <div class="mig-perk"><span>⚡</span><div>واجهة جديدة كلياً أسرع وأسهل في الطلب والمتابعة</div></div>
+      <div class="mig-perk"><span>🛠️</span><div>أدوات وخدمات محدثة (الأسئلة الامتحانية، السيرة الذاتية ATS، وغيرها)</div></div>
+      <div class="mig-perk"><span>🔐</span><div>حساب شخصي يتيح لك متابعة طلباتك والتواصل المباشر بسهولة</div></div>
+    </div>
+    <a class="mig-cta" href="https://technolearn26.github.io/">انتقل وسجّل في التطبيق الجديد الآن ⬅️</a>
+    <button type="button" class="mig-copy" onclick="copyNewAppUrl()">📋 نسخ رابط التطبيق الجديد</button>
+    <div class="mig-url">https://technolearn26.github.io/</div>
+    <button type="button" class="mig-skip" onclick="document.getElementById('migrateOv').classList.add('hide')">متابعة تصفح النسخة المتوقفة مؤقتاً</button>
+  </div>
+</div>
+
 
 <div class="wrap">
   <!-- Top Application Bar -->
@@ -949,6 +988,16 @@ if('serviceWorker' in navigator){
 function hideInstallBtn(){const b=$('installBtnCard');if(b)b.style.display='none'}
 if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)hideInstallBtn();
 addEventListener('appinstalled',hideInstallBtn);
+
+function copyNewAppUrl(){
+  const u='https://technolearn26.github.io/';
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(u).then(()=>toast('✅ تم نسخ رابط التطبيق الجديد')).catch(()=>prompt('انسخ الرابط التالي:',u));
+  }else{
+    prompt('انسخ الرابط التالي:',u);
+  }
+}
+
 </script>
 </body>
 </html>
